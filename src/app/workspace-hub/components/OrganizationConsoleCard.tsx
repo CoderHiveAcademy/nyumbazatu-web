@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Users, Hotel, ArrowRight, TrendingUp, AlertCircle, CheckCircle2, Clock } from 'lucide-react';
-import { toast } from 'sonner';
+
 
 const ORG_STATS = [
   { id: 'stat-assets', label: 'Assets', value: '3', icon: <Hotel size={15} />, trend: null },
@@ -39,13 +39,13 @@ export default function OrganizationConsoleCard() {
             <div className="text-xs text-[#888]">Organization Console · Hospitality</div>
           </div>
         </div>
-        <button
-          onClick={() => toast.success('Opening Organization Console...')}
+        <a
+          href="/portal/org/savanna-lodges"
           className="flex items-center gap-1.5 bg-[#111] text-white text-xs font-semibold px-4 py-2 rounded-xl hover:bg-[#333] active:scale-[0.99] transition-all duration-150"
         >
           Open Console
           <ArrowRight size={13} />
-        </button>
+        </a>
       </div>
 
       {/* Stats row */}
@@ -86,14 +86,21 @@ export default function OrganizationConsoleCard() {
       {/* Quick links */}
       <div className="px-6 pb-5">
         <div className="flex flex-wrap gap-2">
-          {['Team', 'Payroll', 'Assets', 'Reports', 'Billing', 'Settings'].map((link) => (
-            <button
-              key={`org-quick-${link}`}
-              onClick={() => toast.success(`Navigating to ${link}...`)}
+          {[
+            { label: 'Team', href: '/portal/org/savanna-lodges/team' },
+            { label: 'Payroll', href: '/portal/org/savanna-lodges/payroll' },
+            { label: 'Assets', href: '/portal/org/savanna-lodges/assets' },
+            { label: 'Reports', href: '/portal/org/savanna-lodges/reports' },
+            { label: 'Billing', href: '/portal/org/savanna-lodges/billing' },
+            { label: 'Settings', href: '/portal/org/savanna-lodges/settings' },
+          ].map((link) => (
+            <a
+              key={`org-quick-${link.label}`}
+              href={link.href}
               className="text-xs font-semibold text-[#555] bg-[#f5f5f5] hover:bg-[#eee] px-3 py-1.5 rounded-lg transition-colors"
             >
-              {link}
-            </button>
+              {link.label}
+            </a>
           ))}
         </div>
       </div>

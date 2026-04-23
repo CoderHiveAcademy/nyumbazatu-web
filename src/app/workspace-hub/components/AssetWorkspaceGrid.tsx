@@ -144,14 +144,19 @@ export default function AssetWorkspaceGrid() {
             {/* Quick actions footer */}
             <div className="border-t border-[#f5f5f5] px-5 py-3 flex items-center gap-3 bg-[#fafafa]">
               <span className="text-xs text-[#aaa] font-medium">Quick:</span>
-              {['Front Desk', 'Bookings', 'Housekeeping', 'Reports'].map((action) => (
-                <button
-                  key={`asset-action-${asset.id}-${action}`}
-                  onClick={() => toast.success(`Opening ${action} for ${asset.name}...`)}
+              {[
+                { label: 'Front Desk', path: 'front-desk' },
+                { label: 'Bookings', path: 'bookings' },
+                { label: 'Housekeeping', path: 'housekeeping' },
+                { label: 'Reports', path: 'reports' },
+              ].map((action) => (
+                <a
+                  key={`asset-action-${asset.id}-${action.label}`}
+                  href={`/portal/asset/${asset.id}/${action.path}`}
                   className="text-xs font-semibold text-[#555] hover:text-[#111] transition-colors"
                 >
-                  {action}
-                </button>
+                  {action.label}
+                </a>
               ))}
             </div>
           </div>
